@@ -1,0 +1,59 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="../USS/SandBakeEditorWindow.uss" />
+    <ui:VisualElement class="root">
+        <ui:VisualElement class="left-panel">
+            <ui:Label text="Texture Preview" class="title"/>
+            <ui:ScrollView mode="VerticalAndHorizontal" class="preview-scroll">
+                <ui:VisualElement class="preview-container">
+                    <ui:Image name="texture-preview" class="preview-image"/>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement class="preview-toolbar">
+                <ui:Button name="btn-zoom-in" text="Zoom In"/>
+                <ui:Button name="btn-zoom-out" text="Zoom Out"/>
+                <ui:Button name="btn-fit" text="Fit to Screen"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="right-panel">
+            <ui:ScrollView class="form">
+                <ui:Label text="Bake Settings" class="title"/>
+                
+                <ui:VisualElement class="section-block">
+                    <uie:ObjectField name="source-texture-field" label="Source Texture" type="UnityEngine.Texture2D, UnityEngine.CoreModule"/>
+                    <uie:ObjectField name="preset-field" label="Bake Preset" type="SandJob.Editor.Data.SandBakePresetProfile, Assembly-CSharp"/>
+                    <ui:Button name="btn-create-preset" text="Create New Preset"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="validation-section" class="section-block hidden-element">
+                    <ui:Label text="Validation Warnings" class="section-title warning-text"/>
+                    <ui:VisualElement name="warnings-container"/>
+                    <ui:Button name="btn-auto-fix" text="Auto Fix Import Settings" class="action-btn-warning"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section-block">
+                    <ui:Label text="Output Configuration" class="section-title"/>
+                    <ui:VisualElement class="row">
+                        <ui:TextField name="output-folder-field" label="Folder"/>
+                        <ui:Button name="btn-browse-folder" text="Browse"/>
+                    </ui:VisualElement>
+                    <ui:TextField name="output-name-field" label="Asset Name"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="stats-section" class="section-block">
+                    <ui:Label text="Live Stats &amp; Analysis" class="section-title"/>
+                    <ui:Label name="stat-particles" text="Total Particles: 0"/>
+                    <ui:Label name="stat-memory" text="Est. Memory: 0 KB"/>
+                    <ui:Label name="stat-grid" text="Grid Size: 0x0"/>
+                    
+                    <ui:Label text="Detected Colors" class="stat-header"/>
+                    <ui:ScrollView name="color-stats-list" class="color-list" style="height: 150px;"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="action-buttons">
+                    <ui:Button name="btn-bake" text="Bake Asset" class="btn-large-success"/>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

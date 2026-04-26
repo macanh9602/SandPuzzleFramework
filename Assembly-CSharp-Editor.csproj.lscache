@@ -50,24 +50,6 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 /warnaserror+:NU1605
 
 [sourceFiles]
-Assets/Ducan/Scripts/SandJob/Editor/Controllers/
- SandBakeBatchProcessor.cs
- SandBakeImportHelper.cs
- SandBakePathSelector.cs
- SandBakePipeline.cs
- SandBakePreviewAnalyzer.cs
- SandBakePreviewController.cs
- SandBakePreviewTextureGenerator.cs
- SandBakeValidator.cs
- SandColorStatsBuilder.cs
- SandDataAssetFactory.cs
- SandParticleBuilder.cs
-Assets/Ducan/Scripts/SandJob/Editor/Data/
- SandBakePresetProfile.cs
- SandBakeStatsViewModel.cs
-Assets/Ducan/Scripts/SandJob/Editor/
- SandBakeEditorWindow.cs
- SandDataBakerWindow.cs
 Assets/Project/Scripts/Editor/Scripts/LevelEditor/C#/
  LevelEditor.BindControls.cs
  LevelEditor.cs
@@ -403,6 +385,8 @@ Library/ScriptAssemblies/
 Temp/bin/Debug/
  Assembly-CSharp.dll
  ImageCoordinateColorRuntime.dll
+ MCP.SandFramework.Editor.dll
+ MCP.SandFramework.Runtime.dll
  SingularityGroup.HotReload.Runtime.Public.dll
 
 [analyzerReferences]

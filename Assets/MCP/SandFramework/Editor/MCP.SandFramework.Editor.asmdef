@@ -1,0 +1,19 @@
+{
+    "name": "MCP.SandFramework.Editor",
+    "rootNamespace": "MCP.SandFramework.Editor",
+    "references": [
+        "MCP.SandFramework.Runtime",
+        "ImageCoordinateColorRuntime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

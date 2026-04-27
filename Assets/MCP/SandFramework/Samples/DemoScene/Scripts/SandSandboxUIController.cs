@@ -7,23 +7,25 @@ namespace MCP.SandFramework.Samples
 {
     public class SandSandboxUIController : MonoBehaviour
     {
+        [Header("Tab System")]
+        public Button btnTabSimulation;
+        public GameObject panelSimulation;
+        public Button btnTabBucket;
+        public GameObject panelBucket;
+        public Button btnTabPerformance;
+        public GameObject panelPerformance;
+        public Button btnTabColorStats;
+        public GameObject panelColorStats;
+
         [Header("System References")]
         [SerializeField] private SandSimulationController simulationController;
         [SerializeField] private SandRuntimeStatsProvider statsProvider;
-
-        [Header("Runtime Controls")]
-        [SerializeField] private Button btnPlay;
-        [SerializeField] private Button btnPause;
-        [SerializeField] private Button btnReload;
-        [SerializeField] private Button btnClearAll;
 
         [Header("Simulation Controls")]
         [SerializeField] private Slider sliderSimulationQuality;
         [SerializeField] private Slider sliderFlowSmoothness;
         [SerializeField] private Slider sliderPullArea;
         [SerializeField] private Slider sliderPullStrength;
-
-        [Header("Eraser & Visuals")]
         [SerializeField] private Toggle toggleDelayedErase;
         [SerializeField] private Toggle toggleNoise;
         [SerializeField] private Toggle toggleDebugZone;
@@ -38,68 +40,42 @@ namespace MCP.SandFramework.Samples
             if (simulationController == null) simulationController = Object.FindFirstObjectByType<SandSimulationController>();
             if (statsProvider == null && simulationController != null) statsProvider = simulationController.GetComponent<SandRuntimeStatsProvider>();
 
-            BindUI();
+            BindTabs();
+            BindSimulationUI();
             UpdateSlidersFromSettings();
+
+            // Default Tab
+            SwitchTab(panelSimulation);
         }
 
-        private void BindUI()
+        private void BindTabs()
+        {
+            if (btnTabSimulation != null) btnTabSimulation.onClick.AddListener(() => SwitchTab(panelSimulation));
+            if (btnTabBucket != null) btnTabBucket.onClick.AddListener(() => SwitchTab(panelBucket));
+            if (btnTabPerformance != null) btnTabPerformance.onClick.AddListener(() => SwitchTab(panelPerformance));
+            if (btnTabColorStats != null) btnTabColorStats.onClick.AddListener(() => SwitchTab(panelColorStats));
+        }
+
+        private void SwitchTab(GameObject activePanel)
+        {
+            if (panelSimulation != null) panelSimulation.SetActive(panelSimulation == activePanel);
+            if (panelBucket != null) panelBucket.SetActive(panelBucket == activePanel);
+            if (panelPerformance != null) panelPerformance.SetActive(panelPerformance == activePanel);
+            if (panelColorStats != null) panelColorStats.SetActive(panelColorStats == activePanel);
+        }
+
+        private void BindSimulationUI()
         {
             if (simulationController == null || simulationController.Settings == null) return;
 
-            // Buttons
-            if (btnPlay != null) btnPlay.onClick.AddListener(() => Time.timeScale = 1f);
-            if (btnPause != null) btnPause.onClick.AddListener(() => Time.timeScale = 0f);
-            
-            if (btnReload != null) btnReload.onClick.AddListener(() => {
-                if (simulationController != null)
-                {
-                    simulationController.Initialize();
-                }
-            });
-            
-            if (btnClearAll != null) btnClearAll.onClick.AddListener(() => {
-                if (simulationController != null)
-                {
-                    // Erase everything
-                    simulationController.ClearEraserQueueAndGuides();
-                    // A proper clear would require modifying grid directly, but this is a quick sample implementation
-                    // You can erase by color matching everything, or add a Clear API to the grid.
-                    // For now, reload is the main feature.
-                    simulationController.Initialize(); 
-                }
-            });
+            if (sliderSimulationQuality != null) sliderSimulationQuality.onValueChanged.AddListener(v => simulationController.Settings.simulationQuality = (int)v);
+            if (sliderFlowSmoothness != null) sliderFlowSmoothness.onValueChanged.AddListener(v => simulationController.Settings.flowSmoothness = (int)v);
+            if (sliderPullArea != null) sliderPullArea.onValueChanged.AddListener(v => simulationController.Settings.pullArea = v);
+            if (sliderPullStrength != null) sliderPullStrength.onValueChanged.AddListener(v => simulationController.Settings.pullStrength = v);
 
-            // Sliders
-            if (sliderSimulationQuality != null)
-            {
-                sliderSimulationQuality.onValueChanged.AddListener(v => simulationController.Settings.simulationQuality = (int)v);
-            }
-            if (sliderFlowSmoothness != null)
-            {
-                sliderFlowSmoothness.onValueChanged.AddListener(v => simulationController.Settings.flowSmoothness = (int)v);
-            }
-            if (sliderPullArea != null)
-            {
-                sliderPullArea.onValueChanged.AddListener(v => simulationController.Settings.pullArea = v);
-            }
-            if (sliderPullStrength != null)
-            {
-                sliderPullStrength.onValueChanged.AddListener(v => simulationController.Settings.pullStrength = v);
-            }
-
-            // Toggles
-            if (toggleDelayedErase != null)
-            {
-                toggleDelayedErase.onValueChanged.AddListener(v => simulationController.Settings.useDelayedErasing = v);
-            }
-            if (toggleNoise != null)
-            {
-                toggleNoise.onValueChanged.AddListener(v => simulationController.Settings.enableNoiseColorOnVisual = v);
-            }
-            if (toggleDebugZone != null)
-            {
-                toggleDebugZone.onValueChanged.AddListener(v => simulationController.Settings.enableEraserZoneDebug = v);
-            }
+            if (toggleDelayedErase != null) toggleDelayedErase.onValueChanged.AddListener(v => simulationController.Settings.useDelayedErasing = v);
+            if (toggleNoise != null) toggleNoise.onValueChanged.AddListener(v => simulationController.Settings.enableNoiseColorOnVisual = v);
+            if (toggleDebugZone != null) toggleDebugZone.onValueChanged.AddListener(v => simulationController.Settings.enableEraserZoneDebug = v);
         }
 
         private void UpdateSlidersFromSettings()
@@ -121,16 +97,9 @@ namespace MCP.SandFramework.Samples
         {
             if (statsProvider == null) return;
 
-            if (txtFPS != null) txtFPS.text = $"FPS: {statsProvider.FPS}";
-            if (txtMemory != null) txtMemory.text = $"Memory: {statsProvider.MemoryEstimateMB:F1} MB";
-            if (txtParticles != null) txtParticles.text = $"Particles: {statsProvider.ActiveParticles} ({statsProvider.RemainingPercentage:F1}%)";
-        }
-
-        public void ApplyPreset(SandRuntimePresetProfile profile)
-        {
-            if (simulationController == null || profile == null) return;
-            profile.ApplyTo(simulationController.Settings);
-            UpdateSlidersFromSettings();
+            if (txtFPS != null) txtFPS.text = "FPS: " + statsProvider.FPS;
+            if (txtMemory != null) txtMemory.text = "Memory: " + statsProvider.MemoryEstimateMB.ToString("F1") + " MB";
+            if (txtParticles != null) txtParticles.text = "Particles: " + statsProvider.ActiveParticles + " (" + statsProvider.RemainingPercentage.ToString("F1") + "%)";
         }
     }
 }

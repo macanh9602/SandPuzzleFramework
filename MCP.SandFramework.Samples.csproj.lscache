@@ -18,7 +18,7 @@ CommandLineArgsForDesignTimeEvaluation=-langversion:9.0 -define:UNITY_6000_0_70;
 CompilerGeneratedFilesOutputPath=
 MaxSupportedLangVersion=8.0
 ProjectAssetsFile=<PATH>Temp/obj/MCP.SandFramework.Samples/project.assets.json
-RootNamespace=MCP.SandFramework.Samples
+RootNamespace=
 RunAnalyzers=
 RunAnalyzersDuringLiveAnalysis=
 SolutionPath=<PATH>SandPuzzleFramework.slnx
@@ -50,7 +50,12 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 /warnaserror+:NU1605
 
 [sourceFiles]
-Assets/MCP/SandFramework/Samples/DemoScene/Scripts/SandSandboxUIController.cs
+Assets/MCP/SandFramework/Samples/DemoScene/Scripts/
+ BucketMouseFollower.cs
+ BucketPresetProfile.cs
+ BucketShowcaseUIController.cs
+ BucketSpawner.cs
+ SandSandboxUIController.cs
 Temp/obj/MCP.SandFramework.Samples/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
 [metadataReferences]

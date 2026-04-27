@@ -1,8 +1,8 @@
 {
     "name": "MCP.SandFramework.Samples",
-    "rootNamespace": "MCP.SandFramework.Samples",
+    "rootNamespace": "",
     "references": [
-        "MCP.SandFramework.Runtime"
+        "GUID:797b51453ef78d949ba28be6ac7d9caf"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
